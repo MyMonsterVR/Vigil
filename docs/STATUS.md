@@ -1,6 +1,6 @@
 # Status
 
-Version 1.0.0.
+Version 1.0.1.
 
 ## Checked on a real PC (2026-12-25)
 - Without the helper: every screen, small window size, force quit / suspend / restart / open again, refusing csrss and Vigil itself, access denied leading to the helper offer, history recording and gaps, closing to the tray. Idle in the tray: about 2% of one core.
@@ -17,9 +17,9 @@ Version 1.0.0.
 
 ## How it is split
 - `crates/vigil-core`: everything that reads or changes Windows.
-- `crates/vigil-helper`: the admin service. Runs as SYSTEM, only installs from Program Files, only talks to `vigil.exe` in its own folder started by an administrator account.
+- `crates/vigil-helper`: the admin service. Runs as SYSTEM, only installs from Program Files, only talks to `vigil-app.exe` in its own folder started by an administrator account.
 - `crates/vigil-launcher`: what Windows starts instead of Task Manager. Opens the real one if Vigil does not answer.
-- `apps/vigil-app`: window, tray, settings, VirusTotal.
+- `apps/vigil-app`: window, tray, settings, VirusTotal. The program is `vigil-app.exe`, not `vigil.exe`: Discord knows a game that runs as `vigil/vigil.exe` and showed people as playing it.
 - `vendor/pawnio`: signed modules for the CPU sensors.
 - `build-installer.ps1` makes `target/release/bundle/nsis/Vigil_<version>_x64-setup.exe`.
 - Settings and history: `%LOCALAPPDATA%\dk.rasmushk.vigil`.

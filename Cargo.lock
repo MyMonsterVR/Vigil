@@ -4116,7 +4116,7 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 
 [[package]]
 name = "vigil-app"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "base64 0.22.1",
  "parking_lot",
@@ -4135,7 +4135,7 @@ dependencies = [
 
 [[package]]
 name = "vigil-core"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "parking_lot",
  "png",
@@ -4148,7 +4148,7 @@ dependencies = [
 
 [[package]]
 name = "vigil-helper"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "parking_lot",
  "vigil-core",
@@ -4159,7 +4159,7 @@ dependencies = [
 
 [[package]]
 name = "vigil-launcher"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "vigil-core",
  "windows",

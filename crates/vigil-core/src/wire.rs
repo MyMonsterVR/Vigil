@@ -15,7 +15,7 @@ use crate::startup::{Entry, Impact};
 pub const VERSION: u32 = 1;
 pub const PIPE: &str = r"\\.\pipe\VigilHelper";
 pub const SERVICE: &str = "VigilHelper";
-pub const APP_EXE: &str = "vigil.exe";
+pub const APP_EXE: &str = "vigil-app.exe";
 pub const LAUNCHER_EXE: &str = "vigil-launcher.exe";
 const LIMIT: usize = 8 * 1024 * 1024;
 pub const PIPE_ACCESS: u32 = 0x0012_019B;

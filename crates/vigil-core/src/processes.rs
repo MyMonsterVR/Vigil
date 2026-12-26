@@ -221,7 +221,7 @@ const LAUNCHERS: &[&str] = &[
     "svchost.exe",
     "sihost.exe",
     "strider.exe",
-    "vigil.exe",
+    crate::wire::APP_EXE,
     "wisp.exe",
 ];
 

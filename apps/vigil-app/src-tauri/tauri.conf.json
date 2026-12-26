@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Vigil",
-  "mainBinaryName": "vigil",
-  "version": "1.0.0",
+  "mainBinaryName": "vigil-app",
+  "version": "1.0.1",
   "identifier": "dk.rasmushk.vigil",
   "build": {
     "beforeDevCommand": "npm run dev",

@@ -95,7 +95,7 @@ const PROGRAMS: Record<string, string> = {
   'surge.exe': 'Surge, your download manager.',
   'strider.exe': 'Strider, your file explorer.',
   'wisp.exe': 'Wisp, your panel at the top of the screen.',
-  'vigil.exe': 'This app.',
+  'vigil-app.exe': 'This app.',
   'vigil-helper.exe': 'Vigil’s admin helper. It closes what Windows won’t let you close and reads what needs admin access.',
 }
 

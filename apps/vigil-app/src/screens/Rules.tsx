@@ -62,7 +62,7 @@ function useApps() {
     if (preset) apps.set(preset.exe.toLowerCase(), preset.name)
     for (const g of groups ?? []) {
       const exe = g.root.exe.toLowerCase()
-      if (g.kind === 'user' && exe !== 'vigil.exe' && !apps.has(exe)) apps.set(exe, g.name)
+      if (g.kind === 'user' && exe !== 'vigil-app.exe' && !apps.has(exe)) apps.set(exe, g.name)
     }
     return [...apps].sort((a, b) => a[1].localeCompare(b[1]))
   }, [groups, preset])

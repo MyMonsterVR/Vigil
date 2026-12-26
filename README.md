@@ -22,7 +22,7 @@ The screenshots use demo data.
 ## Install
 Download the installer from [Releases](https://github.com/MyMonsterVR/Vigil/releases). Windows asks for admin rights once.
 
-The installer puts Vigil in Program Files and starts `VigilHelper`, a Windows service that runs with full rights. Vigil uses it to close apps that need admin rights and to read details Windows only shows to administrators. It only accepts `vigil.exe` from its own folder, started by an administrator account.
+The installer puts Vigil in Program Files and starts `VigilHelper`, a Windows service that runs with full rights. Vigil uses it to close apps that need admin rights and to read details Windows only shows to administrators. It only accepts `vigil-app.exe` from its own folder, started by an administrator account.
 
 The installer is not signed yet. SmartScreen will warn about it, and PCs with Smart App Control turned on may block it.
 

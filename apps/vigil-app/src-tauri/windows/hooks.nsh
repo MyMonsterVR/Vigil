@@ -3,9 +3,17 @@
     nsExec::ExecToLog '"$INSTDIR\vigil-helper.exe" stop'
     Pop $0
   ${EndIf}
+  ; Version 1.0.0 was called vigil.exe
+  ${If} ${FileExists} "$INSTDIR\vigil.exe"
+    !insertmacro CheckIfAppIsRunning "$INSTDIR\vigil.exe" "${PRODUCTNAME}"
+  ${EndIf}
 !macroend
 
 !macro NSIS_HOOK_POSTINSTALL
+  ReadRegStr $0 HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "Vigil"
+  ${If} $0 == '"$INSTDIR\vigil.exe" --tray'
+    WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "Vigil" '"$INSTDIR\${MAINBINARYNAME}.exe" --tray'
+  ${EndIf}
   DetailPrint "Setting up the admin helper"
   nsExec::ExecToLog '"$INSTDIR\vigil-helper.exe" install'
   Pop $0

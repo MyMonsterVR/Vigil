@@ -1,0 +1,104 @@
+.sensor-cards {
+  margin-bottom: -16px;
+  columns: 330px;
+  column-gap: 16px;
+}
+
+.sensor-card {
+  margin-bottom: 16px;
+  border-top: 3px solid var(--part);
+  break-inside: avoid;
+}
+
+.sensor-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  color: var(--tx);
+  font-size: 15px;
+}
+
+.sensor-card h2 > span {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--part) 20%, transparent);
+  color: color-mix(in srgb, var(--part) 75%, white);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sensor + .sensor {
+  margin-top: 16px;
+}
+
+.sensor-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.sensor-line > span:first-child {
+  margin-right: auto;
+  color: var(--t2);
+}
+
+.sensor-line b {
+  color: var(--tone);
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.sensor-line em {
+  color: var(--tone);
+  font-size: 12.5px;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.gauge {
+  position: relative;
+  height: 8px;
+  margin: 7px 0 6px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--ln);
+}
+
+.gauge > span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  opacity: 0.22;
+}
+
+.gauge > i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 4px;
+  background: var(--tone);
+}
+
+.sensor-range {
+  display: flex;
+  justify-content: space-between;
+  color: var(--mu);
+  font-size: 12px;
+}
+
+.heat-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  color: var(--mu);
+  font-size: 13px;
+}
+
+.heat-key i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 3px;
+}

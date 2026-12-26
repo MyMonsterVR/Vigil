@@ -1,0 +1,67 @@
+import type { Bootstrap, ProcSample, Snapshot, Totals } from './ipc/types'
+
+export const proc = (id: string, over: Partial<ProcSample> = {}): ProcSample => ({
+  id,
+  group: id,
+  pid: Number(id) || 1,
+  name: `App ${id}`,
+  exe: `app${id}.exe`,
+  path: `C:\\apps\\app${id}.exe`,
+  company: 'Acme',
+  user: 'me',
+  kind: 'user',
+  service: false,
+  cpu: 1,
+  gpu: 0,
+  mem: 100 * 1024 * 1024,
+  disk: 0,
+  net: null,
+  threads: 4,
+  startedMs: 1000,
+  hasWindow: false,
+  hung: false,
+  suspended: false,
+  ...over,
+})
+
+export const totals = (timeMs: number): Totals => ({
+  starting: false,
+  timeMs,
+  cpu: 10,
+  cpuMhz: 4200,
+  cpuTemp: null,
+  cpuWatts: null,
+  cores: [10, 20],
+  gpu: 0,
+  memUsed: 8 * 1024 ** 3,
+  memCached: 0,
+  memCommit: 0,
+  memCommitLimit: 0,
+  memKernel: 0,
+  memPagedPool: 0,
+  memNonPagedPool: 0,
+  memAvailable: 8 * 1024 ** 3,
+  memModified: null,
+  memFree: null,
+  memCompressed: 0,
+  handles: 0,
+  diskRead: 0,
+  diskWrite: 0,
+  diskBusy: 0,
+  netDown: 0,
+  netUp: 0,
+  processes: 3,
+  threads: 12,
+  uptimeS: 60,
+  gpus: [],
+  disks: [],
+  nets: [],
+})
+
+export const snapshot = (timeMs: number, procs: ProcSample[]): Snapshot => ({ totals: totals(timeMs), procs, helper: false })
+
+export const bootstrap = (snap: Snapshot | null): Bootstrap => ({
+  info: { cpuName: 'Test 8-Core Processor', logicalCpus: 16, memTotal: 16 * 1024 ** 3, baseMhz: 4200, memInstalled: 16 * 1024 ** 3, virtualization: true, caches: [0, 0, 0], hardware: { cores: 8, memKind: 'DDR5', memSpeed: 6000, memSticks: 2, memSlots: 4, memForm: 'DIMM', sockets: 1 } },
+  history: snap ? [snap.totals] : [],
+  snapshot: snap,
+})

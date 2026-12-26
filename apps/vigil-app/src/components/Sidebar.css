@@ -1,0 +1,149 @@
+.sidebar {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 6px;
+  width: 236px;
+  padding: 20px 14px;
+  border-right: 1px solid var(--ln);
+  background: var(--sb);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px 16px;
+  font-size: 16px;
+  font-weight: 700;
+  user-select: none;
+}
+
+.logo > * {
+  pointer-events: none;
+}
+
+.logo-mark {
+  display: flex;
+  color: var(--ac);
+}
+
+.sidebar .nav {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  height: 42px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--r2);
+  background: none;
+  color: var(--t2);
+  font-weight: 500;
+  text-align: left;
+}
+
+.sidebar .nav:hover {
+  color: var(--tx);
+}
+
+.sidebar .nav[aria-current='page'] {
+  background: var(--on);
+  color: var(--tx);
+}
+
+.sidebar .nav[aria-current='page'] svg {
+  color: var(--ac);
+}
+
+.helper {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: auto;
+  padding: 14px;
+  border: 1px solid var(--ln);
+  border-radius: 12px;
+  color: var(--mu);
+  font-size: 13px;
+}
+
+.helper b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ac);
+  font-weight: 500;
+}
+
+.helper.off b {
+  color: var(--am);
+}
+
+.helper .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  margin-top: 8px;
+}
+
+.helper .btn svg {
+  display: none;
+}
+
+@media (max-height: 640px) {
+  .helper > span {
+    display: none;
+  }
+}
+
+@media (max-width: 1149px) {
+  .sidebar {
+    width: 64px;
+    padding: 20px 10px;
+  }
+
+  .logo {
+    justify-content: center;
+    padding: 0 0 16px;
+  }
+
+  .sidebar .nav {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .sidebar .label {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  .helper {
+    align-items: center;
+    padding: 12px 0;
+  }
+
+  .helper.off {
+    padding: 0;
+    border: 0;
+  }
+
+  .helper.off b {
+    display: none;
+  }
+
+  .helper .btn {
+    width: 42px;
+    height: 42px;
+    margin: 0;
+    padding: 0;
+    color: var(--am);
+  }
+
+  .helper .btn svg {
+    display: block;
+  }
+}

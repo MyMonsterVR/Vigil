@@ -1,0 +1,43 @@
+.busiest {
+  display: grid;
+  align-content: start;
+  gap: 9px;
+}
+
+.busiest button {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr) 84px 84px;
+  align-items: center;
+  gap: 16px;
+  padding: 1px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.busiest button:hover .busy-name {
+  color: var(--ac);
+}
+
+.busy-name {
+  overflow: hidden;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.busy-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--ln);
+}
+
+.busy-bar i {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+}
+
+.busiest .num {
+  text-align: right;
+}

@@ -1,0 +1,33 @@
+.titlebar {
+  display: flex;
+  flex: none;
+  justify-content: flex-end;
+  height: 40px;
+  user-select: none;
+}
+
+.titlebar button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--mu);
+}
+
+.titlebar button:hover {
+  background: var(--on);
+  color: var(--tx);
+}
+
+.titlebar button.close:hover {
+  background: #c93536;
+  color: #fff;
+}
+
+.titlebar button:focus-visible {
+  outline-offset: -2px;
+}

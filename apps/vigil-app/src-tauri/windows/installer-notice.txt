@@ -1,0 +1,16 @@
+Vigil is free software under the GNU General Public License, version 3. It comes without any warranty. The full license is installed as LICENSE.txt, and the source code is at https://github.com/MyMonsterVR/Vigil
+
+What this installer changes
+- Installs Vigil in Program Files.
+- Installs and starts VigilHelper, a Windows service that runs with full rights. Vigil uses it to close apps that need admin rights and to read details Windows only shows to administrators.
+
+What stays off until you turn it on in Vigil
+- Opening Vigil instead of Task Manager
+- Starting with Windows
+- Reading the CPU temperature
+
+Privacy
+Vigil has no accounts, ads or usage tracking. A file's fingerprint is only sent to VirusTotal when you ask for a check. If Microsoft Edge WebView2 is missing, the installer downloads it from Microsoft.
+
+Removing Vigil
+Uninstall it from Windows Settings > Apps. This also removes the service and gives Task Manager back if Vigil replaced it.

@@ -1,0 +1,185 @@
+.switch {
+  display: flex;
+  flex: none;
+  width: 42px;
+  height: 24px;
+  padding: 3px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--lc);
+}
+
+.switch i {
+  width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  background: var(--tx);
+}
+
+.switch[aria-checked='true'] {
+  justify-content: flex-end;
+  background: var(--ac);
+}
+
+.switch[aria-checked='true'] i {
+  background: var(--aci);
+}
+
+.switch:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.segments {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--ln);
+  border-radius: var(--r2);
+  background: var(--fd);
+}
+
+.segments button {
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--mu);
+  white-space: nowrap;
+}
+
+.segments button:hover {
+  color: var(--tx);
+}
+
+.segments button[aria-pressed='true'] {
+  background: var(--on);
+  color: var(--tx);
+}
+
+.setting {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ln);
+}
+
+.setting:last-child {
+  border-bottom: 0;
+}
+
+.setting > div:first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.setting b {
+  display: block;
+  font-weight: 500;
+}
+
+.setting span {
+  color: var(--mu);
+  font-size: 13px;
+}
+
+.setting span.warn {
+  display: block;
+  color: var(--am);
+}
+
+.list {
+  width: 100%;
+  border-spacing: 0;
+}
+
+.list th,
+.list td {
+  height: 40px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--ls);
+  font-weight: 400;
+  text-align: left;
+}
+
+.list tr:last-child > * {
+  border-bottom: 0;
+}
+
+.list tbody:not(:last-child) tr:last-child > * {
+  border-bottom: 1px solid var(--ls);
+}
+
+.list thead th {
+  height: 34px;
+  border-bottom: 1px solid var(--ln);
+  color: var(--mu);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.list > :is(thead, tbody) th:first-child {
+  padding-left: 0;
+}
+
+.list td:last-child,
+.list thead th:last-child {
+  padding-right: 0;
+}
+
+.field {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--lc);
+  border-radius: var(--r2);
+  background: var(--fd);
+  color: var(--tx);
+}
+
+.scroll {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  margin-right: -16px;
+  padding: 2px 16px 2px 2px;
+  overflow: hidden auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--lc) transparent;
+}
+
+.scroll > * {
+  flex: none;
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ac);
+  text-decoration: underline;
+}
+
+.link:disabled {
+  color: var(--mu);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .switch {
+    transition: background-color 0.15s;
+  }
+}
+
+.key-form {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.list tbody th > span {
+  margin-left: 6px;
+  font-size: 13px;
+}

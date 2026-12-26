@@ -1,0 +1,6 @@
+target/
+node_modules/
+dist/
+*.log
+*.tsbuildinfo
+apps/vigil-app/src-tauri/gen/

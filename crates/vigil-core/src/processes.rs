@@ -194,7 +194,7 @@ fn unicode(value: &UNICODE_STRING) -> String {
 }
 
 pub fn native_image_path(pid: u32) -> Option<String> {
-    let mut chars = vec![0u16; 1024];
+    let mut chars = vec![0u16; 32 * 1024 - 1];
     let mut info = ProcessIdInformation {
         pid: pid as usize,
         image_name: UNICODE_STRING {

@@ -9,12 +9,12 @@ use windows::Win32::System::Threading::{
 };
 
 use crate::handle::Handle;
-use crate::identity::{Access, KERNEL, is_windows_core};
+use crate::identity::{Access, is_kernel, is_windows_core};
 use crate::processes::{ProcKey, native_image_path};
-use crate::services::Services;
+use crate::services::{Services, process_of};
+use crate::wire::SERVICE;
 
 const FREEZES_THE_SCREEN: &[&str] = &["dwm.exe", "logonui.exe", "fontdrvhost.exe", "sihost.exe"];
-const OWN: &[&str] = &["vigil-helper.exe"];
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", tag = "reason", content = "message")]
@@ -94,7 +94,7 @@ impl Target {
         }
         let path = native_image_path(key.pid);
         let exe = path.as_deref().map(file_name).unwrap_or_default();
-        if KERNEL.contains(&exe) {
+        if is_kernel(key.pid, exe, path.as_deref()) {
             return Err(Refusal::Protected);
         }
         let raw = unsafe { OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, key.pid) }
@@ -117,7 +117,7 @@ impl Target {
         if access.protected {
             return Err(Refusal::Protected);
         }
-        if key.pid == std::process::id() || OWN.iter().any(|o| o.eq_ignore_ascii_case(exe)) {
+        if key.pid == std::process::id() || process_of(SERVICE) == Some(key.pid) {
             return Err(Refusal::Own);
         }
         if action == Action::Suspend

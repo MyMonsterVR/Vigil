@@ -9,6 +9,7 @@ use windows::Win32::Security::{
 use windows::Win32::Storage::FileSystem::{
     GetFileVersionInfoSizeW, GetFileVersionInfoW, GetLogicalDrives, QueryDosDeviceW, VerQueryValueW,
 };
+use windows::Win32::System::SystemInformation::GetSystemDirectoryW;
 use windows::Win32::System::Threading::{
     GetCurrentProcess, GetProcessInformation, IsProcessCritical, OpenProcess, OpenProcessToken,
     PROCESS_PROTECTION_LEVEL_INFORMATION, PROCESS_QUERY_LIMITED_INFORMATION, PROTECTION_LEVEL_NONE,
@@ -33,7 +34,7 @@ const CRITICAL: &[&str] = &[
     "lsass.exe",
     "winlogon.exe",
 ];
-pub const KERNEL: &[&str] = &[
+const KERNEL: &[&str] = &[
     "System",
     "Registry",
     "Secure System",
@@ -72,7 +73,8 @@ impl Resolver {
     }
 
     pub fn resolve(&mut self, pid: u32, exe: &str) -> Identity {
-        if KERNEL.contains(&exe) {
+        let native = native_image_path(pid);
+        if is_kernel(pid, exe, native.as_deref()) {
             return Identity {
                 name: exe.into(),
                 path: None,
@@ -81,7 +83,7 @@ impl Resolver {
                 kind: ProcKind::Protected,
             };
         }
-        let path = native_image_path(pid).map(|native| to_dos(&self.drives, &native));
+        let path = native.map(|native| to_dos(&self.drives, &native));
         let file = path
             .as_deref()
             .map(|p| self.file_info(p))
@@ -117,9 +119,29 @@ impl Resolver {
     }
 }
 
+/// Processes that live inside the Windows kernel have no file, only a name. Any program can use
+/// the same name, but it always has a full path.
+pub fn is_kernel(pid: u32, exe: &str, native: Option<&str>) -> bool {
+    KERNEL.contains(&exe) && (pid <= 4 || native.is_none_or(|p| !p.contains('\\')))
+}
+
 pub fn is_windows_core(exe: &str, path: Option<&str>) -> bool {
-    CRITICAL.iter().any(|c| c.eq_ignore_ascii_case(exe))
-        && path.is_none_or(|p| p.to_ascii_lowercase().contains("\\windows\\system32\\"))
+    CRITICAL.iter().any(|c| c.eq_ignore_ascii_case(exe)) && path.is_none_or(in_system_folder)
+}
+
+fn in_system_folder(path: &str) -> bool {
+    let mut buffer = [0u16; 260];
+    let length = unsafe { GetSystemDirectoryW(Some(&mut buffer)) } as usize;
+    let Some(system) = buffer.get(..length).filter(|s| !s.is_empty()) else {
+        return true;
+    };
+    let path = if path.starts_with("\\Device\\") {
+        to_dos(&drive_map(), path)
+    } else {
+        path.into()
+    };
+    path.rsplit_once('\\')
+        .is_some_and(|(folder, _)| folder.eq_ignore_ascii_case(&String::from_utf16_lossy(system)))
 }
 
 fn strip_exe(exe: &str) -> &str {
@@ -411,6 +433,18 @@ mod tests {
             "csrss.exe",
             Some("C:\\Users\\me\\csrss.exe")
         ));
+        for path in [
+            "C:\\Users\\me\\Windows\\System32\\csrss.exe",
+            "\\Device\\Elsewhere\\Windows\\System32\\csrss.exe",
+        ] {
+            assert!(!is_windows_core("csrss.exe", Some(path)), "{path}");
+        }
+        assert!(is_windows_core(
+            "csrss.exe",
+            Some("C:\\Windows\\System32\\csrss.exe")
+        ));
+        assert!(is_kernel(200, "Registry", Some("Registry")));
+        assert!(!is_kernel(200, "Registry", Some("\\Device\\X\\Registry")));
         assert_eq!(
             Resolver::new().resolve(4, "System").kind,
             ProcKind::Protected
